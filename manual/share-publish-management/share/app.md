@@ -90,7 +90,7 @@ description: 앱의 권한과 공유 범위를 설정해 다른 사용자와 공
 
 **사용자 추가**를 선택해 권한을 부여할 사용자를 찾습니다. 편집자 권한은 현재 워크스페이스 사용자에게만 부여할 수 있습니다.
 
-<div><figure><img src="../../../.gitbook/assets/공유하기_부분공개3_blur.png" alt=""><figcaption></figcaption></figure> <figure><img src="../../../.gitbook/assets/공유하기_부분공개2_blur.png" alt=""><figcaption></figcaption></figure></div>
+<div><figure><img src="../../../.gitbook/assets/QC-13_share_members.png" alt=""><figcaption></figcaption></figure> <figure><img src="../../../.gitbook/assets/QC-14_share_grant.png" alt=""><figcaption></figcaption></figure></div>
 
 ### 공유 설정 변경 승인
 

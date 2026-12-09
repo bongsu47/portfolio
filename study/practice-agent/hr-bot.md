@@ -98,11 +98,11 @@ company\_welfare.txt는 가상의 복리후생규정을 담고 있는 텍스트 
 
 이제 데이터가 업로드되었으니 이 데이터를 기반으로 사용자들의 질문에 대해서 사내 복리후생규정에 근거해 답변해 주는 에이전트를 구현해 보겠습니다.
 
-<figure><img src="../../.gitbook/assets/S1_nav_playground (3).png" alt="" width="450"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/QC-10_playground_tab.png" alt="" width="450"><figcaption></figcaption></figure>
 
 먼저 상단 메뉴바에서 "플레이그라운드" 메뉴를 클릭하여 플레이그라운드 화면으로 이동합니다.
 
-<figure><img src="../../.gitbook/assets/S2_sidebar_create_button.png" alt="" width="450"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/QC-02_create_button.png" alt="" width="450"><figcaption></figcaption></figure>
 
 왼쪽 메뉴의 "+ 앱 만들기" 버튼을 클릭하여 앱 만들기 창을 엽니다.
 

@@ -1,5 +1,7 @@
 ---
 description: 플레이메이커의 소개와 사용 방법에 대해 설명합니다.
+hidden: true
+noIndex: true
 ---
 
 # 플레이메이커

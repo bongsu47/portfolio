@@ -20,7 +20,7 @@ description: 내가 만든 앱과 공유받은 앱을 확인하고 유형·권�
 * **템플릿으로 시작:** 준비된 템플릿으로 앱을 만듭니다. 자세한 내용은 [템플릿으로 시작하기](template.md)를 확인합니다.
 * **YAML 가져오기:** 내보낸 앱 파일을 가져와 앱을 등록합니다. 자세한 내용은 [기존 앱 가져오기](import-yml.md)를 확인합니다.
 
-<figure><img src="../../.gitbook/assets/S2_sidebar_create_button.png" alt="" width="450"><figcaption><p>왼쪽 메뉴의 + 앱 만들기</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/QC-02_create_button.png" alt="" width="450"><figcaption><p>왼쪽 메뉴의 + 앱 만들기</p></figcaption></figure>
 
 ### 프로젝트 폴더로 묶기
 

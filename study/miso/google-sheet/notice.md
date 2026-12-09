@@ -12,7 +12,7 @@
 
 1. 플레이그라운드 왼쪽 메뉴의 **도구**에서 **Google Sheets**를 검색한 뒤, 활성화 상태인지 확인합니다.
 
-<figure><img src="../../../.gitbook/assets/GS_tool_v2.webp" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/QC-08_gsheets.png" alt="" width="563"><figcaption></figcaption></figure>
 
 2-1. 활성화 상태라면 해당 워크스페이스 관리자에게 등록된 키에 포함된 `client_email(서비스계정)` 을 요청합니다.
 

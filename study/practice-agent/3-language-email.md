@@ -6,11 +6,11 @@ description: 미소의 사용법을 익히기 위한 간단한 튜토리얼입�
 
 사용자의 이메일 작성 요청을 받아서 한 번에 3개국어로 동일한 의미의 이메일을 작성해 주는 서비스를 미소의 에이전트로 구현해 보겠습니다.
 
-<figure><img src="../../.gitbook/assets/S1_nav_playground (3).png" alt="" width="450"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/QC-10_playground_tab.png" alt="" width="450"><figcaption></figcaption></figure>
 
 상단 메뉴바에서 "플레이그라운드"를 클릭하여 플레이그라운드 화면으로 이동합니다.
 
-<figure><img src="../../.gitbook/assets/S2_sidebar_create_button.png" alt="" width="450"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/QC-02_create_button.png" alt="" width="450"><figcaption></figcaption></figure>
 
 왼쪽 메뉴의 "+ 앱 만들기" 버튼을 클릭하여 앱 만들기 창을 엽니다.
 

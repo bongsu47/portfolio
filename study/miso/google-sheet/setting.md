@@ -59,7 +59,7 @@ description: Google Sheets API를 활성화하고 Google Sheet 도구를 활성�
 
 1.  MISO 플레이그라운드 왼쪽 메뉴의 **도구**에서 **Google Sheets**를 검색한 뒤, **GCP Service Account JSON Key** 칸에 복사한 JSON 키를 붙여넣고 **저장**을 클릭합니다.
 
-    <figure><img src="../../../.gitbook/assets/GS_key_v2.webp" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../../../.gitbook/assets/QC-09_gsheets_key.png" alt=""><figcaption></figcaption></figure>
 2. 활성화 상태를 확인합니다.
 
 {% hint style="warning" %}

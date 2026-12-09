@@ -64,7 +64,7 @@
 
 1. 기존의 시작 노드와 LLM 노드를 연결하던 선을 제거한 뒤, 시작 노드 바로 다음에 **조건 노드**를 추가합니다.
 
-<figure><img src="../../../.gitbook/assets/L2_03_v2.webp" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/QC-03_workflow_canvas.png" alt=""><figcaption></figcaption></figure>
 
 2. 앞에서 정리한 **파일 유형(음성 파일, 문서 파일)에 따라 서로 다른 처리 경로로 분기**하도록 조건을 설정해보겠습니다.
    1. IF 아래있는 **`선택한 변수를 조건 대상으로 지정합니다`** 버튼을 클릭합니다.
@@ -131,14 +131,14 @@ STT와 TTS라는 용어를 한 번쯤 들어보셨을 것입니다.
 3. **다글로 도구**를 클릭한 후, API 토큰을 입력합니다.
 4. **저장** 버튼을 클릭하고, 도구가 활성화되었는지 확인합니다.
 
-<figure><img src="../../../.gitbook/assets/L2_08_v2.webp" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/QC-06_daglo.png" alt=""><figcaption></figcaption></figure>
 
 ### STEP 3. 음성 변환 노드 구성하기
 
 1. 조건 노드에서 **첫 번째 조건**의 + 버튼을 클릭합니다.
 2. 노드 추가 창의 **기본 도구** 탭에서 "**다글로 Speech to Text**"를 선택합니다.
 
-<figure><img src="../../../.gitbook/assets/L2_09_v2.webp" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/QC-05_tool_daglo_stt.png" alt=""><figcaption></figcaption></figure>
 
 3. 입력 변수의 오디오 파일을 시작 노드의 `file`로 설정한 뒤, 화자 분리 활성화를 **On**으로 변경합니다.
 
@@ -185,7 +185,7 @@ LLM은 PDF나 Word 파일 자체를 그대로 이해하는 것이 아니라, 그
 1. 조건 노드에서 **두번째 조건**의 + 버튼을 클릭합니다.
 2. 노드 추가 창의 **노드** 탭에서 변환 - **문서 추출기**를 클릭합니다.
 
-<figure><img src="../../../.gitbook/assets/L2_11_v2.webp" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/QC-04_node_doc_extractor.png" alt=""><figcaption></figcaption></figure>
 
 3. 문서 추출기 - 입력 변수의 문서 파일을 시작 노드의 `file`로 지정합니다.
 

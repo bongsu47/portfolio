@@ -87,7 +87,7 @@ SMTP는 이메일을 보내기 위한 표준 통신 방식입니다. 쉽게 말�
 
 MISO의 이메일(SMTP) 도구는 이 방식을 이용해 워크플로우에서 자동으로 메일을 발송할 수 있도록 도와줍니다. 관리자가 Gmail이나 사내 메일 계정 등을 미리 등록하고 인증해두면, 해당 계정을 발신자로 설정해 이메일을 보낼 수 있습니다.
 
-<figure><img src="../../../.gitbook/assets/L3_08_v2.webp" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/QC-07_email.png" alt="" width="563"><figcaption></figcaption></figure>
 
 단, 메일은 도구에 인증 설정된 고정된 발신자 계정으로만 발송할 수 있습니다. 즉, 사용자가 실행할 때마다 임의의 발신자 주소로 바꿔 보내는 방식은 지원되지 않으며, 관리자가 사전에 등록한 계정으로만 발송됩니다.
 

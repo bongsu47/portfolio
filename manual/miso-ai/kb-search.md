@@ -34,7 +34,7 @@ description: 사내 지식을 선택해 지식 기반으로 업무를 요청할 
 {% endstep %}
 {% endstepper %}
 
-<figure><img src="../../.gitbook/assets/image (463).png" alt=""><figcaption><p>지식 검색 및 선택</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/QC-12_kb_select.png" alt=""><figcaption><p>지식 검색 및 선택</p></figcaption></figure>
 
 <figure><img src="../../.gitbook/assets/image (464).png" alt=""><figcaption><p>지식 기반 응답 및 레퍼런스 리스트</p></figcaption></figure>
 
