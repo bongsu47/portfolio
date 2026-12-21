@@ -4,17 +4,19 @@ description: 에이전트·챗워크플로우 API의 핵심 개념과 실제 호
 
 # 에이전트 / 챗플로우 API 활용 가이드
 
+{% hint style="info" %}
+API 키 발급, 접근 제한(허용 IP·mTLS), 호출 오류 해결은 [미소 API 연동](./)을 참고합니다. `{API 서버 주소}`에는 앱의 **다른 서비스와 연결하기** 화면(지식은 **API 키** 화면)에 표시된 **API 서버** 주소를 그대로 넣습니다.
+{% endhint %}
+
 ## 기본 용어 개념
 
 * MISO의 에이전트/챗워크플로우 API에서 사용되는 주요 개념들에 대한 간단한 설명입니다.
-
-
 
 ### message
 
 * 하나의 채팅 메세지입니다.
 * `GET /messages`를 호출하여 특정 사용자의 특정 대화의 모든 채팅 메세지들을 받아올 수 있습니다.
-* 특정 conversation(대화)를 클릭한 경우 채팅창에 출력되어야할 메세지들을 `GET /messages`로 받아올 수 있습니다.-화입니다.
+* 특정 conversation(대화)를 클릭한 경우 채팅창에 출력되어야할 메세지들을 `GET /messages`로 받아올 수 있습니다.
 
 ### conversation
 
@@ -38,28 +40,22 @@ description: 에이전트·챗워크플로우 API의 핵심 개념과 실제 호
 * `POST /chat` API를 스트리밍 모드로 호출한 경우 `POST /chat/:task_id/stop`를 호출하여 해당 task(답변 작업)을 중단시킬 수 있습니다.
   * 블로킹 모드로 호출한 경우에는 동작하지 않습니다.
 
-
-
 ## 구현 가이드
 
 ### MISO 앱 정보 받아오기
 
 #### 기본 정보
 
-* **`GET`**` ``/info` API를 이용하여 MISO 앱의 기본 정보(이름, 설명, 태그)를 받아올 수 있습니다.
-
-
+* **`GET`**` `` ``/info ` API를 이용하여 MISO 앱의 기본 정보(이름, 설명, 태그)를 받아올 수 있습니다.
 
 **API 호출 형식**
 
-* 호출하는 Endpoint는 동일하나 `Authorization`에 넘겨주는 `api_key`와 쿼리 파라미터 `user`에 넘겨주는  `user_id`를 이용하여 각각의 앱이 식별되는 구조입니다.
+* 호출하는 Endpoint는 동일하나 `Authorization`에 넘겨주는 `api_key`와 쿼리 파라미터 `user`에 넘겨주는 `user_id`를 이용하여 각각의 앱이 식별되는 구조입니다.
 
-```
-curl -X GET 'https://<your-endpoint>/ext/v1/info?user={user_id}' \
+```bash
+curl -X GET '{API 서버 주소}/info?user={user_id}' \
 -H 'Authorization: Bearer {api_key}'
 ```
-
-
 
 **API 응답 샘플**
 
@@ -73,28 +69,21 @@ curl -X GET 'https://<your-endpoint>/ext/v1/info?user={user_id}' \
 }
 ```
 
-
-
 #### 파라미터
 
 * `GET /params` API를 이용하여 MISO 앱에 설정된 파라미터를 확인할 수 있습니다.
-* 파라미터는 앱 구형 화면에서 "입력 변수"로 설정된 값들입니다.
-
-
+* 파라미터는 앱 구현 화면에서 "입력 변수"로 설정된 값들입니다.
 
 <figure><img src="../../.gitbook/assets/image (111).png" alt=""><figcaption></figcaption></figure>
 
-
-
 **API 호출 형식**
 
-* 호출하는 Endpoint는 동일하나 `Authorization`에 넘겨주는 `api_key`와 쿼리 파라미터 `user`에 넘겨주는  `user_id`를 이용하여 각각의 앱이 식별되는 구조입니다.
+* 호출하는 Endpoint는 동일하나 `Authorization`에 넘겨주는 `api_key`와 쿼리 파라미터 `user`에 넘겨주는 `user_id`를 이용하여 각각의 앱이 식별되는 구조입니다.
 
+```bash
+curl -X GET '{API 서버 주소}/params?user={user_id}' \
+-H 'Authorization: Bearer {api_key}'
 ```
- curl -X GET 'https://<your-endpoint>/ext/v1/params?user={user_id}'
-```
-
-
 
 <details>
 
@@ -171,11 +160,7 @@ curl -X GET 'https://<your-endpoint>/ext/v1/info?user={user_id}' \
 }
 ```
 
-
-
 </details>
-
-
 
 ### 채팅 보내기
 
@@ -192,12 +177,10 @@ curl -X GET 'https://<your-endpoint>/ext/v1/info?user={user_id}' \
 * 응답 받는 데이터에서 `task_id`를 추출하여 `POST /chat/:task_id/stop`를 호출하면 답변 생성을 멈추도록 할 수 있습니다.
   * 답변 생성 중지는 스트리밍 모드에서만 가능합니다.
 
-
-
 **API 호출 예시**
 
 ```bash
-curl -X POST 'https://<your-endpoint>/ext/v1/chat' \
+curl -X POST '{API 서버 주소}/chat' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -212,12 +195,10 @@ curl -X POST 'https://<your-endpoint>/ext/v1/chat' \
 
 * 채팅 답변이 모두 완성된 뒤 한 번에 받습니다.
 
-
-
 **API 호출 예시**
 
 ```bash
-curl -X POST 'https://<your-endpoint>/ext/v1/chat' \
+curl -X POST '{API 서버 주소}/chat' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -227,8 +208,6 @@ curl -X POST 'https://<your-endpoint>/ext/v1/chat' \
     "user": "abc-123"
 }'
 ```
-
-
 
 **블로킹 모드 API 응답 샘플**
 
@@ -261,14 +240,10 @@ curl -X POST 'https://<your-endpoint>/ext/v1/chat' \
 }
 ```
 
-
-
 ### 대화 이어나가기
 
 * 앞서 채팅 보내기에서 받은 응답에서 `conversation_id`를 확인합니다.
 * `POST /chat`을 호출하면서 `conversation_id`를 넘겨주면 앞서 보낸 채팅 메세지에 이어서 conversation(대화)를 이어나갈 수 있습니다.
-
-
 
 **API 호출 예시**
 
@@ -280,8 +255,6 @@ curl -X POST 'https://<your-endpoint>/ext/v1/chat' \
     "user": "abc-123"
 }
 ```
-
-
 
 **API 응답 샘플**
 
@@ -314,23 +287,17 @@ curl -X POST 'https://<your-endpoint>/ext/v1/chat' \
 }
 ```
 
-
-
 ### 현재 대화의 채팅 메세지 내역 가져오기
 
 * `GET /messages` API를 이용하여 하나의 대화(conversation)에 해당되는 채팅 메세지 내역을 가져옵니다.
 * 아래 API를 활용해 채팅 메세지들을 가져오고 화면에 순서대로 출력하여 채팅 메세지 화면을 구현할 수 있습니다.
 
-
-
 **API 호출 예시**
 
-```
-curl -X GET 'https://<your-endpoint>/ext/v1/messages?user=abc-123&conversation_id=50e3440b-1568-4d0b-859c-cf9d74193791'\
+```bash
+curl -X GET '{API 서버 주소}/messages?user=abc-123&conversation_id=50e3440b-1568-4d0b-859c-cf9d74193791' \
  --header 'Authorization: Bearer {api_key}'
 ```
-
-
 
 **API 응답 샘플**
 
@@ -428,24 +395,18 @@ curl -X GET 'https://<your-endpoint>/ext/v1/messages?user=abc-123&conversation_i
 
 </details>
 
-
-
 ### 대화 목록 출력
 
 * `GET /conversations` API를 이용하여 현재 사용자(user)의 모든 conversation(대화) 목록을 가져올 수 있습니다.
 * 하나의 채팅이 아닌 대화(conversation) 목록을 가져옵니다.
 * `GET /conversations` API를 활용하여 Chat GPT의 좌측 패널에 있는 대화 목록을 출력하는 것과 유사한 화면을 구현할 수 있습니다.
 
-
-
 **API 호출 형식**
 
+```bash
+curl -X GET '{API 서버 주소}/conversations?user=abc-123&last_id=&limit=20' \
+ --header 'Authorization: Bearer {api_key}'
 ```
-curl -X GET 'https://<your-endpoint>/ext/v1/conversations?user=abc-123&last_id=&limit=20' \
- --header 'Authorization
-```
-
-
 
 **API 응답 샘플**
 
@@ -467,18 +428,14 @@ curl -X GET 'https://<your-endpoint>/ext/v1/conversations?user=abc-123&last_id=&
 }
 ```
 
-
-
 ### 대화 이름 변경하기
 
 * `POST /conversations/:conversation_id/rename` API를 호출하여 각각의 대화(conversation)의 이름을 변경할 수 있습니다.
 
-
-
 **API 호출 예시**
 
-```
-curl -X POST 'https://<your-endpoint>/ext/v1/conversations/50e3440b-1568-4d0b-859c-cf9d74193791/rename' \
+```bash
+curl -X POST '{API 서버 주소}/conversations/50e3440b-1568-4d0b-859c-cf9d74193791/rename' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{ 
@@ -488,8 +445,6 @@ curl -X POST 'https://<your-endpoint>/ext/v1/conversations/50e3440b-1568-4d0b-85
 ```
 
 * `conversation_id`에 앞서 대화 목록 출력에서 확인한 conversation\_id(50e3440b-1568-4d0b-859c-cf9d74193791)를 입력하여 `name`을 "아이폰 관련 문의"로 설정하여 호출하면 아래와 같은 결과를 받을 수 있습니다.
-
-
 
 **API 응답 샘플**
 
@@ -505,9 +460,7 @@ curl -X POST 'https://<your-endpoint>/ext/v1/conversations/50e3440b-1568-4d0b-85
 }
 ```
 
-
-
-* 다시 [대화 목록  출력 API](advanced-guide.md#undefined-10)를  호출하면 아래와 같이 대화의 이름이 변경된 점을 확인할 수 있습니다.
+* 다시 [대화 목록 출력 API](advanced-guide.md#undefined-10)를 호출하면 아래와 같이 대화의 이름이 변경된 점을 확인할 수 있습니다.
 
 ```
 {
@@ -527,8 +480,6 @@ curl -X POST 'https://<your-endpoint>/ext/v1/conversations/50e3440b-1568-4d0b-85
 }
 ```
 
-
-
 ### 추천 질문 받아오기
 
 * `GET /messages/{message_id}/suggest-questions` API를 이용하여 특정 채팅 메세지에 대해서 이어지는 질문을 제안할 수 있습니다.
@@ -536,16 +487,12 @@ curl -X POST 'https://<your-endpoint>/ext/v1/conversations/50e3440b-1568-4d0b-85
 
 <figure><img src="../../.gitbook/assets/image (251).png" alt=""><figcaption></figcaption></figure>
 
-
-
 **API 호출 형식**
 
-```
-curl -X GET 'https://<your-endpoint>/ext/v1/messages?user=abc-123&conversation_id='\
+```bash
+curl -X GET '{API 서버 주소}/messages/{message_id}/suggest-questions?user=abc-123' \
  --header 'Authorization: Bearer {api_key}'
 ```
-
-
 
 **API 응답 형식**
 
@@ -560,26 +507,20 @@ curl -X GET 'https://<your-endpoint>/ext/v1/messages?user=abc-123&conversation_i
 }
 ```
 
-
-
 ### 대화 삭제하기
 
 * `DELETE /conversations/:conversation_id` API를 이용하여 특정 대화(conversation)을 삭제할 수 있습니다.
 
-
-
 **API 호출 형식**
 
-```
-curl -X DELETE 'https://<your-endpoint>/ext/v1/conversations/:conversation_id' \
+```bash
+curl -X DELETE '{API 서버 주소}/conversations/:conversation_id' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{ 
  "user": "abc-123"
 }'
 ```
-
-
 
 **API 응답 형식**
 
@@ -588,8 +529,3 @@ curl -X DELETE 'https://<your-endpoint>/ext/v1/conversations/:conversation_id' \
     "result": "success"
 }
 ```
-
-
-
-
-

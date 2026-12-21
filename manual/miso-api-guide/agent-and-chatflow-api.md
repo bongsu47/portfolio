@@ -4,12 +4,16 @@ description: 에이전트·챗워크플로우에 메시지를 보내고 대화�
 
 # 에이전트 / 챗플로우 API
 
+{% hint style="info" %}
+API 키 발급, 접근 제한(허용 IP·mTLS), 호출 오류 해결은 [미소 API 연동](./)을 참고합니다. `{API 서버 주소}`에는 앱의 **다른 서비스와 연결하기** 화면(지식은 **API 키** 화면)에 표시된 **API 서버** 주소를 그대로 넣습니다.
+{% endhint %}
+
 ## 채팅 메세지 보내기
 
 **POST** /chat
 
 ```bash
-curl -X POST 'https://<your-endpoint>/ext/v1/chat' \
+curl -X POST '{API 서버 주소}/chat' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -22,7 +26,7 @@ curl -X POST 'https://<your-endpoint>/ext/v1/chat' \
       {
         "type": "image",
         "transfer_method": "remote_url",
-        "url": "https://miso.ai/logo/logo-site.png"
+        "url": "{이미지 URL}"
       },
       {
         "type": "image",
@@ -33,8 +37,6 @@ curl -X POST 'https://<your-endpoint>/ext/v1/chat' \
 }'
 ```
 
-
-
 **Request Body**
 
 * `query` (string)
@@ -43,8 +45,8 @@ curl -X POST 'https://<your-endpoint>/ext/v1/chat' \
   * 앱에서 정의된 변수들의 값을 입력
   * 여러 개의 key/value 쌍으로 구성되며, 각 key는 변수명, value는 해당 값
   * 기본값은 `{}`
-* `mode` (string)
-  * 응답 반환 방식
+* `mode` (string) 선택
+  * 응답 반환 방식 (기본값: `blocking`)
     * `streaming`: 스트리밍 모드 (권장)\
       Server-Sent Events(SSE)를 통해 타자기처럼 출력됩니다.
     * `blocking`: 블로킹 모드\
@@ -64,20 +66,15 @@ curl -X POST 'https://<your-endpoint>/ext/v1/chat' \
       * `local_file`: 파일 업로드 방식
     * `url` (string): 이미지 URL (`transfer_method`가 `remote_url`일 때 사용)
     * `upload_file_id` (string): 업로드된 파일 ID (`local_file` 방식일 경우, 사전에 업로드된 ID가 필요합니다.)
-*   `auto_gen_name` (bool)
-
-    * 대화 제목 자동 생성 여부 (기본값: `true`)
-    * `false`로 설정하면, 대화 제목을 비동기적으로 생성할 수 있으며\
-      이 경우 **대화 이름 변경 API**를 호출하고 `auto_generate`를 `true`로 설정하면 됩니다.
-
-
+* `auto_gen_name` (bool)
+  * 대화 제목 자동 생성 여부 (기본값: `true`)
+  * `false`로 설정하면, 대화 제목을 비동기적으로 생성할 수 있으며\
+    이 경우 **대화 이름 변경 API**를 호출하고 `auto_generate`를 `true`로 설정하면 됩니다.
 
 **Response**
 
-* `response_mode`가 `blocking`인 경우에는 `CompletionResponse` 객체를 반환합니다.
-* `response_mode`가 `streaming`인 경우에는 `ChunkCompletionResponse` 스트림을 반환합니다.
-
-
+* `mode`가 `blocking`인 경우에는 `CompletionResponse` 객체를 반환합니다.
+* `mode`가 `streaming`인 경우에는 `ChunkCompletionResponse` 스트림을 반환합니다.
 
 #### Errors
 
@@ -100,18 +97,12 @@ curl -X POST 'https://<your-endpoint>/ext/v1/chat' \
 * 500, internal\_server\_error
   * 내부 서버 오류가 발생하였습니다.
 
-
-
-
-
-
-
 ## 답변 생성 중지
 
 **POST** /chat/:task\_id/stop
 
 ```bash
-curl -X POST 'https://<your-endpoint>/ext/v1/chat/:task_id/stop' \
+curl -X POST '{API 서버 주소}/chat/:task_id/stop' \
 -H 'Authorization: Bearer {api_key}' \
 -H 'Content-Type: application/json' \
 --data-raw '{"user": "abc-123"}'
@@ -119,15 +110,11 @@ curl -X POST 'https://<your-endpoint>/ext/v1/chat/:task_id/stop' \
 
 * 응답을 중단하는 API로, **스트리밍 모드에서만 사용 가능합니다.**
 
-
-
 **Path Parameter**
 
 * `task_id` (string)
   * 태스크 ID입니다.
   * 스트리밍 청크 응답에서 획득할 수 있습니다.
-
-
 
 **Request Body**
 
@@ -135,35 +122,27 @@ curl -X POST 'https://<your-endpoint>/ext/v1/chat/:task_id/stop' \
   * 최종 사용자 식별자입니다.
   * 초기 메시지 전송 시 사용한 `user` 값과 동일해야 합니다.
 
-
-
 **Response**
 
 * `result` (string)
   * 항상 `"success"` 값을 반환합니다.
-
-
 
 ## 다음 추천 질문 가져오기
 
 **GET** /messages/{message\_id}/suggest-questions
 
 ```bash
-curl --location --request GET 'https:<your-endpoint>/ext/v1/messages/{message_id}/suggest-questions?user=abc-123& \
---header 'Authorization: Bearer ENTER-YOUR-SECRET-KEY' \
+curl --location --request GET '{API 서버 주소}/messages/{message_id}/suggest-questions?user=abc-123' \
+--header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json'
 ```
 
 * 현재 메시지를 기반으로 다음 추천 질문 목록을 조회하는 API입니다.
 
-
-
 **Path Parameter**
 
 * `message_id`
   * 기준이 되는 메시지의 ID입니다.
-
-
 
 **Query Parameters**
 
@@ -171,21 +150,17 @@ curl --location --request GET 'https:<your-endpoint>/ext/v1/messages/{message_id
   * 최종 사용자 식별자입니다.
   * 통계 및 조회 목적으로 사용되며, 애플리케이션 내에서 **고유하게 정의되어야 합니다.**
 
-
-
 ## 채팅 메시지 내역 가져오기
 
 **GET** /messages
 
 ```bash
-curl -X GET 'https://<your-endpoint>/ext/v1/messages?user=abc-123&conversation_id='\
+curl -X GET '{API 서버 주소}/messages?user=abc-123&conversation_id=' \
  --header 'Authorization: Bearer {api_key}'
 ```
 
 * 스크롤 방식으로 이전 채팅 기록을 불러오는 API입니다.
 * 최초 페이지에서는 `{limit}` 개의 가장 최근 메시지를 역순으로 반환합니다.
-
-
 
 **Query Parameters**
 
@@ -200,8 +175,6 @@ curl -X GET 'https://<your-endpoint>/ext/v1/messages?user=abc-123&conversation_i
 * `limit` (int)
   * 한 번의 요청으로 반환할 메시지 수입니다.
   * 기본값은 `20`이며, 시스템 제한을 초과할 경우 시스템 최대값으로 조정됩니다.
-
-
 
 **Response**
 
@@ -234,21 +207,17 @@ curl -X GET 'https://<your-endpoint>/ext/v1/messages?user=abc-123&conversation_i
 * `has_more` (bool): 다음 페이지가 존재하는지 여부
 * `limit` (int): 실제 반환된 메시지 수 (요청값이 시스템 제한을 초과할 경우 제한 수만큼 반환됨)
 
-
-
 ## 대화 목록 가져오기
 
 **GET** /conversations
 
 ```bash
-curl -X GET 'https://<your-endpoint>/ext/v1/conversations?user=abc-123&last_id=&limit=20' \
+curl -X GET '{API 서버 주소}/conversations?user=abc-123&last_id=&limit=20' \
  --header 'Authorization: Bearer {api_key}'
 ```
 
 * 현재 사용자에 대한 대화 목록을 조회하는 API입니다.
 * 기본적으로 가장 최근 대화 20개를 반환합니다.
-
-
 
 **Query Parameters**
 
@@ -269,8 +238,6 @@ curl -X GET 'https://<your-endpoint>/ext/v1/conversations?user=abc-123&last_id=&
     * `updated_at`, `-updated_at`\
       (`-` 기호는 내림차순 정렬을 의미합니다)
 
-
-
 **Response**
 
 * `data` (array\[object]): 대화 목록
@@ -285,14 +252,12 @@ curl -X GET 'https://<your-endpoint>/ext/v1/conversations?user=abc-123&last_id=&
 * `has_more` (bool): 다음 페이지가 존재하는지 여부
 * `limit` (int): 실제 반환된 대화 수 (요청값이 시스템 제한을 초과할 경우, 제한값까지만 반환됨)
 
-
-
 ## 대화 삭제하기
 
 **DELETE** /conversations/:conversation\_id
 
 ```bash
-curl -X DELETE 'https://<your-endpoint>/ext/v1/conversations/:conversation_id' \
+curl -X DELETE '{API 서버 주소}/conversations/:conversation_id' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{ 
@@ -302,14 +267,10 @@ curl -X DELETE 'https://<your-endpoint>/ext/v1/conversations/:conversation_id' \
 
 * 지정한 대화를 삭제하는 API입니다.
 
-
-
 **Path Parameter**
 
 * `conversation_id` (string)
   * 삭제할 대화의 ID입니다.
-
-
 
 **Request Body**
 
@@ -317,26 +278,22 @@ curl -X DELETE 'https://<your-endpoint>/ext/v1/conversations/:conversation_id' \
   * 최종 사용자 식별자입니다.
   * 개발자에 의해 정의되며, 애플리케이션 내에서 고유해야 합니다.
 
-
-
 **Response**
 
 * `result` (string)
   * 항상 `"success"` 값을 반환합니다.
-
-
 
 ## 대화 이름 변경하기
 
 **POST** /conversations/:conversation\_id/rename
 
 ```bash
-curl -X POST 'https://<your-endpoint>/ext/v1/conversations/:conversation_id/rename' \
+curl -X POST '{API 서버 주소}/conversations/:conversation_id/rename' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{ 
  "name": "", 
- "auto_gen": true, 
+ "auto_generate": true, 
  "user": "abc-123"
 }'
 ```
@@ -344,14 +301,10 @@ curl -X POST 'https://<your-endpoint>/ext/v1/conversations/:conversation_id/rena
 * 대화(세션) 이름을 변경하는 API입니다.
 * 대화(세션) 이름은 다중 세션을 지원하는 클라이언트에서 표시용으로 사용됩니다.
 
-
-
 **Path Parameter**
 
 * `conversation_id` (`string`)
   * 이름을 변경할 대화의 ID입니다.
-
-
 
 **Request Body**
 
@@ -365,8 +318,6 @@ curl -X POST 'https://<your-endpoint>/ext/v1/conversations/:conversation_id/rena
   * 최종 사용자 식별자입니다.
   * 개발자에 의해 정의되며, 애플리케이션 내에서 고유해야 합니다.
 
-
-
 **Response**
 
 * `id` (string): 대화 ID
@@ -377,20 +328,16 @@ curl -X POST 'https://<your-endpoint>/ext/v1/conversations/:conversation_id/rena
 * `created_at` (timestamp): 대화 생성 시각
 * `updated_at` (timestamp): 대화 마지막 업데이트 시각
 
-
-
 ## 앱 기본 정보 가져오기
 
 **GET** /info
 
 ```bash
-curl -X GET 'https://<your-endpoint>/ext/v1/info?user=abc-123' \
+curl -X GET '{API 서버 주소}/info?user=abc-123' \
 -H 'Authorization: Bearer {api_key}'
 ```
 
-* 현재 앱의기본 정보를 조회하는 API입니다.
-
-
+* 현재 앱의 기본 정보를 조회하는 API입니다.
 
 **Query Parameters**
 
@@ -406,14 +353,13 @@ curl -X GET 'https://<your-endpoint>/ext/v1/info?user=abc-123' \
 * `tags` (string)
   * 앱에 연결된 태그 목록
 
-
-
 ## 앱 파라미터 조회
 
 **GET** /params
 
 ```bash
- curl -X GET 'https://<your-endpoint>/ext/v1/params?user=abc-123'
+curl -X GET '{API 서버 주소}/params?user=abc-123' \
+-H 'Authorization: Bearer {api_key}'
 ```
 
 앱의 기능, 입력 파라미터 이름, 타입, 기본값 등의 정보를 조회하는 API입니다.
@@ -422,15 +368,11 @@ curl -X GET 'https://<your-endpoint>/ext/v1/info?user=abc-123' \
 
 따라서 미소의 앱을 호출하는 시스템을 구현한다면, 이 API를 통해 미소 앱 파라미터 조회를 먼저 해서 해당 앱의 입력과 출력 형식을 확인할 수 있어야 합니다.
 
-
-
 **Query Parameters**
 
 * `user` (string): 최종 사용자 식별자
   * 개발자에 의해 정의되며, 애플리케이션 내에서 고유해야 합니다.
 * `user_email` (string): 해당 사용자의 앱 접근권한 조회
-
-
 
 **Response**
 
@@ -441,16 +383,13 @@ curl -X GET 'https://<your-endpoint>/ext/v1/info?user=abc-123' \
 `user_input_form` (array): 사용자 입력 폼 정의
 
 * 각 항목은 입력 필드 설정을 포함
-  *   `type` (string): 입력 필드 타입. 다음 중 하나의 값을 가짐
-
-      * `text-input`: 짧은 텍스트
-      * `select`: 미리 정의된 options 값 중에 선택
-      * `paragraph`: 긴 텍스트
-      * `number`: 숫자
-      * `file`: 단일 파일 업로드
-      * `file-list`: 다중 파일 업로드
-
-
+  * `type` (string): 입력 필드 타입. 다음 중 하나의 값을 가짐
+    * `text-input`: 짧은 텍스트
+    * `select`: 미리 정의된 options 값 중에 선택
+    * `paragraph`: 긴 텍스트
+    * `number`: 숫자
+    * `file`: 단일 파일 업로드
+    * `file-list`: 다중 파일 업로드
   * `label` (string): 라벨명
   * `variable` (string): 변수명
   * `options` (string array): options 값. `type` 값이 `select`인 경우에만 유효.
@@ -474,8 +413,6 @@ curl -X GET 'https://<your-endpoint>/ext/v1/info?user=abc-123' \
 * `audio_file_size_limit` (integer): 오디오 파일 크기 제한 (bytes)
 * `file_size_limit` (integer): 일반 파일 크기 제한 (bytes)
 * `workflow_file_upload_limit` (integer): 워크플로우 파일 업로드 개수 제한
-
-
 
 **Response Example**
 
@@ -532,19 +469,14 @@ curl -X GET 'https://<your-endpoint>/ext/v1/info?user=abc-123' \
 **GET** /meta
 
 ```bash
-curl -X GET 'https://<your-endpoint>/ext/v1/meta?user=abc-123' \
+curl -X GET '{API 서버 주소}/meta?user=abc-123' \
 -H 'Authorization: Bearer {api_key}'
 ```
 
 앱의 내부 구성을 확인할 수 있는 API입니다. 앱이 어떤 지식, 도구와 연결되어 있는지 알 수 있습니다.
-
-
 
 **Query Parameters**
 
 * `user`
   * 최종 사용자 식별자입니다.
   * 개발자에 의해 정의되며, 애플리케이션 내에서 고유해야 합니다.
-
-
-

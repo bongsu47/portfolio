@@ -4,27 +4,15 @@ description: 지식과 문서·청크를 생성·조회·수정·검색하는 AP
 
 # 지식 API
 
+{% hint style="info" %}
+API 키 발급, 접근 제한(허용 IP·mTLS), 호출 오류 해결은 [미소 API 연동](./)을 참고합니다. `{API 서버 주소}`에는 앱의 **다른 서비스와 연결하기** 화면(지식은 **API 키** 화면)에 표시된 **API 서버** 주소를 그대로 넣습니다.
+{% endhint %}
+
 ## 지식 API Key 발급 받기
 
 ***
 
-<figure><img src="../../.gitbook/assets/M14_v2_sidebar_knowledge.webp" alt="" width="374"><figcaption></figcaption></figure>
-
-플레이그라운드 왼쪽 메뉴에서 `지식`을 클릭하여 지식 화면으로 이동합니다.
-
-<figure><img src="../../.gitbook/assets/image (557).png" alt=""><figcaption></figcaption></figure>
-
-{% hint style="info" %}
-<mark style="color:blue;">**워크스페이스 단위 API 키 발급이 중단되었습니다. 기존에 발급받은 키는 사용할 수 있습니다.**</mark>
-
-<mark style="color:blue;">**지식 상세 페이지에서 지식별로 API 키를 발급해주세요.**</mark>
-{% endhint %}
-
-특정 지식을 선택 후, 상세 화면에서 `API 키` 탭을 선택합니다.
-
-<figure><img src="../../.gitbook/assets/image (560).png" alt=""><figcaption></figcaption></figure>
-
-지식 API 키 관리 화면에서 `API 키 생성` 버튼을 클릭하여 새로운 API키를 발급 받을 수 있습니다. 이 API 키를 header의 Authorization에 `Bearer {api_key}` 와 같은 형식으로 입력하여 지식 API를 호출할 수 있습니다.
+지식 API 키는 **지식** → 대상 지식 → **API 키**에서 발급합니다. 발급 방법과 접근 제한 설정은 [미소 API 연동](./)을 참고합니다.
 
 ## API 접근 범위
 
@@ -53,7 +41,7 @@ description: 지식과 문서·청크를 생성·조회·수정·검색하는 AP
 * tag 정보 미 입력시
 
 ```bash
-curl --location --request POST 'https://<your-endpoint>/ext/v1/datasets/{id}/docs/text' \
+curl --location --request POST '{API 서버 주소}/datasets/{id}/docs/text' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -69,7 +57,7 @@ curl --location --request POST 'https://<your-endpoint>/ext/v1/datasets/{id}/doc
 * tag 정보 입력시
 
 ```bash
-curl --location --request POST 'https://<your-endpoint>/ext/v1/datasets/{id}/docs/text' \
+curl --location --request POST '{API 서버 주소}/datasets/{id}/docs/text' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -177,7 +165,7 @@ curl --location --request POST 'https://<your-endpoint>/ext/v1/datasets/{id}/doc
 * tag 정보 미 입력시
 
 ```bash
-curl --location --request POST 'https://<your-endpoint>/ext/v1/datasets/{id}/docs/file' \
+curl --location --request POST '{API 서버 주소}/datasets/{id}/docs/file' \
 --header 'Authorization: Bearer {api_key}' \
 --form 'data="{"indexing_type":"high_quality","process_rule":{"rules":{"pre_processing_rules":[{"org_doc_id":"remove_extra_spaces","enabled":true},{"org_doc_id":"remove_urls_emails","enabled":true}],"segmentation":{"separator":"###","max_tokens":500}},"mode":"custom"}}";type=text/plain' \
 --form 'file=@"/path/to/file"'
@@ -186,7 +174,7 @@ curl --location --request POST 'https://<your-endpoint>/ext/v1/datasets/{id}/doc
 * tag 정보 입력시
 
 ```bash
-curl --location --request POST 'http://localhost:5001/ext/v1/datasets/c2f9e6f1-d9be-41bf-a123-9db93f5a2983/docs/file' \
+curl --location --request POST '{API 서버 주소}/datasets/{dataset_id}/docs/file' \
 --header 'Authorization: Bearer {api_key}' \
 --form 'data="{\"indexing_type\":\"high_quality\",\"process_rule\":{\"mode\":\"automatic\"},\"meta_tags\":[{\"key\":\"year\",\"value\":\"8888\",\"type\":\"TEXT\"},{\"key\":\"fiscal\",\"value\":\"8888\",\"type\":\"TEXT\"}]}"' \
 --form 'file=@"/path/to/file"'
@@ -276,7 +264,7 @@ curl --location --request POST 'http://localhost:5001/ext/v1/datasets/c2f9e6f1-d
 **요청 예시**
 
 ```bash
-curl --location --request POST 'https://<your-endpoint>/ext/v1/datasets' \
+curl --location --request POST '{API 서버 주소}/datasets' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -347,7 +335,7 @@ curl --location --request POST 'https://<your-endpoint>/ext/v1/datasets' \
 **요청 예시**
 
 ```bash
-curl --location --request GET 'https://<your-endpoint>/ext/v1/datasets?page=1&limit=30' \
+curl --location --request GET '{API 서버 주소}/datasets?page=1&limit=30' \
 --header 'Authorization: Bearer {api_key}'
 ```
 
@@ -418,7 +406,7 @@ curl --location --request GET 'https://<your-endpoint>/ext/v1/datasets?page=1&li
 **요청 예시**
 
 ```bash
-curl --location --request GET 'https://<your-endpoint>/ext/v1/datasets/{dataset_id}' \
+curl --location --request GET '{API 서버 주소}/datasets/{dataset_id}' \
   --header 'Authorization: Bearer {api_key}'
 ```
 
@@ -513,7 +501,7 @@ curl --location --request GET 'https://<your-endpoint>/ext/v1/datasets/{dataset_
 **요청 예시**
 
 ```bash
-curl --location --request DELETE 'https://<your-endpoint>/ext/v1/datasets/{dataset_id}' \
+curl --location --request DELETE '{API 서버 주소}/datasets/{dataset_id}' \
 --header 'Authorization: Bearer {api_key}'
 ```
 
@@ -544,7 +532,7 @@ curl --location --request DELETE 'https://<your-endpoint>/ext/v1/datasets/{datas
 **요청 예시**
 
 ```bash
-curl --location --request PUT 'https://<your-endpoint>/ext/v1/datasets/{dataset_id}/docs/{doc_id}/text' \
+curl --location --request PUT '{API 서버 주소}/datasets/{dataset_id}/docs/{doc_id}/text' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -630,7 +618,7 @@ curl --location --request PUT 'https://<your-endpoint>/ext/v1/datasets/{dataset_
 **요청 예시**
 
 ```bash
-curl --location --request PUT 'https://<your-endpoint>/ext/v1/datasets/{dataset_id}/docs/{doc_id}/file' \
+curl --location --request PUT '{API 서버 주소}/datasets/{dataset_id}/docs/{doc_id}/file' \
 --header 'Authorization: Bearer {api_key}' \
 --form 'data="{"name":"name","indexing_technique":"high_quality","process_rule":{"rules":{"pre_processing_rules":[{"id":"remove_extra_spaces","enabled":true},{"id":"remove_urls_emails","enabled":true}],"segmentation":{"separator":"###","max_tokens":500}},"mode":"custom"}}";type=text/plain' \
 --form 'file=@"/path/to/file"'
@@ -722,7 +710,7 @@ curl --location --request PUT 'https://<your-endpoint>/ext/v1/datasets/{dataset_
 **요청 예시**
 
 ```bash
-curl --location --request GET 'https://<your-endpoint>/ext/v1/datasets/{id}/docs/{batch}/status' \
+curl --location --request GET '{API 서버 주소}/datasets/{id}/docs/{batch}/status' \
 --header 'Authorization: Bearer {api_key}'
 ```
 
@@ -780,7 +768,7 @@ curl --location --request GET 'https://<your-endpoint>/ext/v1/datasets/{id}/docs
 **요청 예시**
 
 ```bash
-curl --location --request DELETE 'https://<your-endpoint>/ext/v1/datasets/{dataset_id}/docs/{docs_id}' \
+curl --location --request DELETE '{API 서버 주소}/datasets/{dataset_id}/docs/{docs_id}' \
 --header 'Authorization: Bearer {api_key}'
 ```
 
@@ -814,7 +802,7 @@ curl --location --request DELETE 'https://<your-endpoint>/ext/v1/datasets/{datas
 **요청 예시**
 
 ```bash
-curl --location --request GET 'https://<your-endpoint>/ext/v1/datasets/{dataset_id}/docs' \
+curl --location --request GET '{API 서버 주소}/datasets/{dataset_id}/docs' \
 --header 'Authorization: Bearer {api_key}'
 ```
 
@@ -890,7 +878,7 @@ curl --location --request GET 'https://<your-endpoint>/ext/v1/datasets/{dataset_
 **요청 예시**
 
 ```bash
-curl --location --request POST 'https://<your-endpoint>/ext/v1/datasets/{dataset_id}/docs/{doc_id}/segments' \
+curl --location --request POST '{API 서버 주소}/datasets/{dataset_id}/docs/{doc_id}/segments' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -984,7 +972,7 @@ curl --location --request POST 'https://<your-endpoint>/ext/v1/datasets/{dataset
 **요청 예시**
 
 ```bash
-curl --location --request GET 'https://<your-endpoint>/ext/v1/datasets/{dataset_id}/docs/{doc_id}/segments' \
+curl --location --request GET '{API 서버 주소}/datasets/{dataset_id}/docs/{doc_id}/segments' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json'
 ```
@@ -1065,7 +1053,7 @@ curl --location --request GET 'https://<your-endpoint>/ext/v1/datasets/{dataset_
 **요청 예시**
 
 ```bash
-curl --location --request DELETE 'https://<your-endpoint>/ext/v1/datasets/{dataset_id}/docs/{doc_id}/segments/{segment_id}' \
+curl --location --request DELETE '{API 서버 주소}/datasets/{dataset_id}/docs/{doc_id}/segments/{segment_id}' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json'
 ```
@@ -1101,7 +1089,7 @@ curl --location --request DELETE 'https://<your-endpoint>/ext/v1/datasets/{datas
 **요청 예시**
 
 ```bash
-curl --location --request PUT 'https://<your-endpoint>/ext/v1/datasets/{dataset_id}/docs/{doc_id}/segments/{segment_id}' \
+curl --location --request PUT '{API 서버 주소}/datasets/{dataset_id}/docs/{doc_id}/segments/{segment_id}' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -1196,7 +1184,7 @@ curl --location --request PUT 'https://<your-endpoint>/ext/v1/datasets/{dataset_
 **요청 예시**
 
 ```bash
-curl --location --request POST 'https://<your-endpoint>/ext/v1/datasets/{dataset_id}/search' \
+curl --location --request POST '{API 서버 주소}/datasets/{dataset_id}/search' \
 --header 'Authorization: Bearer {api_key}' \
 --header 'Content-Type: application/json' \
 --data-raw '{

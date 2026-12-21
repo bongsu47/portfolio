@@ -1,5 +1,7 @@
 ---
 description: 공공데이터포털 오픈API를 워크플로우에 연동해 활용하는 방법을 안내합니다.
+hidden: true
+noIndex: true
 ---
 
 # 공공데이터 오픈API 활용하기

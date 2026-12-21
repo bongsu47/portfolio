@@ -4,21 +4,23 @@ description: 이미지 파일을 업로드해 메시지·워크플로우에 활�
 
 # 파일 업로드 API
 
+{% hint style="info" %}
+API 키 발급, 접근 제한(허용 IP·mTLS), 호출 오류 해결은 [미소 API 연동](./)을 참고합니다. `{API 서버 주소}`에는 앱의 **다른 서비스와 연결하기** 화면(지식은 **API 키** 화면)에 표시된 **API 서버** 주소를 그대로 넣습니다.
+{% endhint %}
+
 ## 파일 업로드
 
 **POST** /files/upload
 
 ```bash
-curl -X POST 'https://<your-endpoint>/ext/v1/files/upload' \
+curl -X POST '{API 서버 주소}/files/upload' \
 --header 'Authorization: Bearer {api_key}' \
---form 'file=@localfile;type=image/[png|jpeg|jpg|webp|gif] \
+--form 'file=@localfile;type=image/[png|jpeg|jpg|webp|gif]' \
 --form 'user=abc-123'
 ```
 
 * 이미지 파일을 업로드하여 메시지 전송 시 이미지와 텍스트를 함께 처리하는 멀티모달 기능에 활용할 수 있습니다.
 * 현재는 `png`, `jpg`, `jpeg`, `webp`, `gif` 형식만 지원됩니다.
-
-
 
 **Request Body**
 
@@ -28,8 +30,6 @@ curl -X POST 'https://<your-endpoint>/ext/v1/files/upload' \
 * `user` (string) 필수
   * 최종 사용자 식별자입니다.
   * 개발자 규칙에 따라 정의되며, 애플리케이션 내에서 고유해야 합니다.
-
-
 
 **Response**
 
@@ -42,8 +42,6 @@ curl -X POST 'https://<your-endpoint>/ext/v1/files/upload' \
 * `mime_type` (string): MIME 타입
 * `created_by` (uuid): 파일을 업로드한 최종 사용자의 ID
 * `created_at` (timestamp): 파일 생성 시각
-
-
 
 #### Errors
 
@@ -70,19 +68,11 @@ curl -X POST 'https://<your-endpoint>/ext/v1/files/upload' \
 * 500, internal\_server\_error
   * 내부 서버 오류가 발생하였습니다.
 
-
-
-
-
 ## 파일입력을 받는 Workflow에 실행과정 가이드
 
 MISO Workflow API에서 파일을 처리하는 방법을 설명합니다.
 
 Workflow에서는 채팅과 달리 inputs 내부의 파일 타입 변수로 파일을 전달할 수 있습니다.
-
-
-
-아래의 지침에 따라 miso의 file 업로드 api를 새롭게 구성하세요. inputs 내의 file 변수로 사용해야합니다. 사용자가 file 입력변수를 제공하지 않은 경우, 입력 예시를 요청 후 작업하세요.
 
 #### 전체 플로우 요약
 
@@ -177,10 +167,6 @@ Workflow에서는 채팅과 달리 inputs 내부의 파일 타입 변수로 파�
 - streaming: Server-Sent Events (SSE) 스트림
 
 ```
-
-
-
-
 
 ***
 
@@ -405,4 +391,3 @@ async function processWorkflowWithFile(file, query, userId) {
       "url": "<https://example.com/image.png>"
     }
     ```
-
