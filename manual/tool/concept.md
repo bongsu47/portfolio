@@ -50,7 +50,7 @@ MISO에서 제공하는 도구입니다. 웹 검색, 이미지·문서 생성, �
 | **워크플로우**  | 정해진 단계에서 도구를 실행합니다.     | 실행 순서와 시점을 제어할 때    |
 | **웹사이트 앱** | 코딩 에이전트가 도구를 코드에 구현합니다. | 방문자 동작에 맞춘 기능을 만들 때 |
 
-에이전트 앱에는 [tool.md](../agent/detail/tool.md "mention")를 사용합니다. 웹사이트 앱에서는 [plus-button.md](../website/chat-panel/plus-button.md "mention")으로 도구를 추가합니다.
+에이전트 앱에는 [tool.md](../agent/detail/tool.md "mention")를 사용합니다. 웹사이트 앱에서는 [+.md](../website/chat-panel/+.md "mention")으로 도구를 추가합니다.
 
 ### 도구 준비 방식
 

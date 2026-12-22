@@ -77,6 +77,7 @@
       * [멘션(@)](manual/website/chat-panel/mention.md)
       * [슬래시 (/)](manual/website/chat-panel/slash.md)
       * [요소 선택(셀렉터)](manual/website/chat-panel/selector.md)
+      * [플러스(+) 버튼](manual/website/chat-panel/+.md)
       * [플러스(+) 버튼](manual/website/chat-panel/plus-button.md)
     * [메인 워크벤치](manual/website/main-workbench/README.md)
       * [미리보기](manual/website/main-workbench/preview.md)
